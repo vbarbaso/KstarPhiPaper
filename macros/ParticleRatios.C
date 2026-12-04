@@ -1403,7 +1403,7 @@ void ParticleRatios()
     cMeanPtYieldKstarPhi->SaveAs(Form("%s/ParticleRatios_Observables4_Run3.pdf", plotOutputDirectory.c_str()));
   }
 
-  return;
+  // return;
 
   //======================================================
   // 1. TWO-PANEL RATIO PLOT (2,1): K*0 / Phi and K*0 / K0s
@@ -1490,7 +1490,7 @@ void ParticleRatios()
     thermalCopy->SetLineColor(models[kThermalModel].color);
     thermalCopy->SetLineStyle(models[kThermalModel].style);
     thermalCopy->SetLineWidth(models[kThermalModel].width);
-    thermalCopy->Draw("LX SAME");
+    // thermalCopy->Draw("LX SAME");
 
     // Pythia models
     std::vector<TGraphErrors *> pythiaGraphs;
@@ -1528,7 +1528,7 @@ void ParticleRatios()
       legMod->SetTextSize(0.04);
       legMod->AddEntry(eposOffCopy, models[kEPOSWithoutUrQMD].label, "l");
       legMod->AddEntry(eposOnCopy, models[kEPOSWithUrQMD].label, "l");
-      legMod->AddEntry(thermalCopy, models[kThermalModel].label, "l");
+      // legMod->AddEntry(thermalCopy, models[kThermalModel].label, "l");
       for (size_t i = 0; i < pythiaGraphs.size(); ++i)
       {
         legMod->AddEntry(pythiaGraphs[i], models[pythiaModelIndices[i]].label, "l");
@@ -1769,85 +1769,121 @@ void ParticleRatios()
     cRatioPhiThreePanel->SaveAs(Form("%s/ParticleRatios_Phi3_Run3.pdf", plotOutputDirectory.c_str()));
   }
 
-  //======================================================
+  // ======================================================
   // 3. ADDITIONAL TWO-PANEL RATIO PLOT: K*0 / Phi and K*0 / K
   //    The original K*0 / K0s canvas above is kept unchanged.
-  //======================================================
-  // TCanvas *cRatioKstarPhiKaon = new TCanvas("cRatioKstarPhiKaon", "Ratios: K*0/Phi and K*0/K", 850, 450);
-  // SetPad(cRatioKstarPhiKaon);
-  // cRatioKstarPhiKaon->cd();
+  // ======================================================
 
-  // TPad *padRatioKstarPhiKaon = makeHorizontalPad("padRatioKstarPhiKaon", "K*0/Phi", 0.0, 0.5, true);
-  // TPad *padRatioKstarKaon = makeHorizontalPad("padRatioKstarKaon", "K*0/K", 0.5, 1.0, false);
+  TCanvas *cRatioKstarPhiKaon = new TCanvas("cRatioKstarPhiKaon", "Ratios: K*0/Phi and K*0/K", 850, 450);
+  SetPad(cRatioKstarPhiKaon);
+  cRatioKstarPhiKaon->cd();
 
-  // drawTwoPanelRatio(padRatioKstarPhiKaon, "hFrame2Panel_KstarPhi_ChargedKaon",
-  //                   gRatioKstarPhi,
-  //                   gKstarPhiRatio_EPOSNew_UrQMDOff, gKstarPhiRatio_EPOSNew_UrQMDOn, gRatioKstarPhi_Thermal,
-  //                   kKstar, kPhi, 1.0,
-  //                   2.1, 5.15, false, "", "K*^{0} / #phi", true, false);
+  TPad *padRatioKstarPhiKaon = makeHorizontalPad("padRatioKstarPhiKaon", "K*0/Phi", 0.0, 0.5, true);
+  TPad *padRatioKstarKaon = makeHorizontalPad("padRatioKstarKaon", "K*0/K", 0.5, 1.0, false);
 
-  // drawTwoPanelRatio(padRatioKstarKaon, "hFrame2Panel_KstarKaon",
-  //                   gRatioKstarKaon,
-  //                   gKstarKaRatio_UrQMDOffSmooth, gKstarKaRatio_UrQMDOnSmooth, gRatioKstarKa_Thermal,
-  //                   kKstar, kKaon, 2.0,
-  //                   0.252, 0.48, true, "", "K*^{0} / K", false, true);
+  // Match margins from cRatioKstarPhiK0s
+  padRatioKstarPhiKaon->SetLeftMargin(0.2);
+  padRatioKstarPhiKaon->SetTopMargin(0.03);
+  padRatioKstarPhiKaon->SetBottomMargin(0.17);
+  padRatioKstarKaon->SetRightMargin(0.2);
+  padRatioKstarKaon->SetTopMargin(0.03);
+  padRatioKstarKaon->SetBottomMargin(0.17);
+
+  drawTwoPanelRatio(padRatioKstarPhiKaon, "hFrame2Panel_KstarPhi_ChargedKaon",
+                    gRatioKstarPhi,
+                    gKstarPhiRatio_EPOSNew_UrQMDOff, gKstarPhiRatio_EPOSNew_UrQMDOn, gRatioKstarPhi_Thermal,
+                    kKstar, kPhi, 1.0,
+                    2.1, 5.15, false, "", "K*^{0} / #phi", true, false);
+
+  drawTwoPanelRatio(padRatioKstarKaon, "hFrame2Panel_KstarKaon",
+                    gRatioKstarKaon,
+                    gKstarKaRatio_UrQMDOffSmooth, gKstarKaRatio_UrQMDOnSmooth, gRatioKstarKa_Thermal,
+                    kKstar, kKaon, 2.0,
+                    0.252, 0.48, true, "", "K*^{0} / K", false, true);
 
   //======================================================
   // 4. ADDITIONAL THREE-PANEL RATIO PLOT:
   //    Phi / Pi, Phi / K, Phi / Xi
-  //    The original Phi / K0s canvas above is kept unchanged.
   //======================================================
-  // TCanvas *cRatioPhiKaonThreePanel = new TCanvas("cRatioPhiKaonThreePanel", "Ratios: Phi/Pi, Phi/K, Phi/Xi", 1350, 460);
-  // SetPad(cRatioPhiKaonThreePanel);
-  // cRatioPhiKaonThreePanel->cd();
+  gStyle->SetLineScalePS(1.7);
 
-  // TPad *padPhiPiKaon = new TPad("padPhiPiKaon", "Phi/Pi", 0.00, 0.0, 0.334, 1.0);
-  // TPad *padPhiKaon = new TPad("padPhiKaon", "Phi/K", 0.334, 0.0, 0.667, 1.0);
-  // TPad *padPhiXiKaon = new TPad("padPhiXiKaon", "Phi/Xi", 0.667, 0.0, 1.00, 1.0);
+  TCanvas *cRatioPhiKaonThreePanel = new TCanvas("cRatioPhiKaonThreePanel", "Ratios: Phi/Pi, Phi/K, Phi/Xi", 1350, 500);
+  SetPad(cRatioPhiKaonThreePanel);
+  cRatioPhiKaonThreePanel->cd();
 
-  // for (TPad *p : {padPhiPiKaon, padPhiKaon, padPhiXiKaon})
-  // {
-  //   if (p == padPhiPiKaon)
-  //     p->SetLeftMargin(0.14);
-  //   else if (p == padPhiKaon)
-  //     p->SetLeftMargin(0.18);
-  //   else if (p == padPhiXiKaon)
-  //     p->SetLeftMargin(0.13);
+  TPad *padPhiPiKaon = new TPad("padPhiPiKaon", "Phi/Pi", 0.00, 0.0, 0.33, 1.0);
+  TPad *padPhiKaon = new TPad("padPhiKaon", "Phi/K", 0.33, 0.0, 0.667, 1.0);
+  TPad *padPhiXiKaon = new TPad("padPhiXiKaon", "Phi/Xi", 0.667, 0.0, 1.00, 1.0);
 
-  //   p->SetRightMargin(0.03);
-  //   p->SetTopMargin(0.07);
-  //   p->SetBottomMargin(0.15);
-  //   p->SetTickx(1);
-  //   p->SetTicky(1);
-  //   p->Draw();
-  // }
+  for (TPad *p : {padPhiPiKaon, padPhiKaon, padPhiXiKaon})
+  {
+    if (p == padPhiPiKaon)
+    {
+      p->SetLeftMargin(0.16);
+      p->SetRightMargin(0.02);
+    }
+    else if (p == padPhiKaon)
+    {
+      p->SetLeftMargin(0.19);
+      p->SetRightMargin(0.01);
+    }
+    else if (p == padPhiXiKaon)
+    {
+      p->SetLeftMargin(0.14);
+      p->SetRightMargin(0.05);
+    }
+    p->SetTopMargin(0.05);
+    p->SetBottomMargin(0.18);
 
-  // drawSpacedRatioPanel(padPhiPiKaon, "hFrame3Panel_PhiPi_ChargedKaon",
-  //                      gRatioPhiPion,
-  //                      gPhiPiRatio_EPOSNew_UrQMDOff, gPhiPiRatio_EPOSNew_UrQMDOn, gRatioPhiPi_Thermal,
-  //                      kPhi, kPion, 2.0,
-  //                      0.007, 0.028, "#phi / #pi", "(a)", "", true, false, false, 1.25);
+    p->SetTickx(1);
+    p->SetTicky(1);
+    p->Draw();
+  }
 
-  // drawSpacedRatioPanel(padPhiKaon, "hFrame3Panel_PhiKaon",
-  //                      gRatioPhiK,
-  //                      gPhiKaRatio_UrQMDOffSmooth, gPhiKaRatio_UrQMDOnSmooth, gRatioPhiKa_Thermal,
-  //                      kPhi, kKaon, 2.0,
-  //                      0.07, 0.16, "#phi / K", "(b)", "", false, true, false, 1.60);
+  drawSpacedRatioPanel(padPhiPiKaon, "hFrame3Panel_PhiPi_ChargedKaon",
+                       gRatioPhiPion,
+                       gPhiPiRatio_EPOSNew_UrQMDOff, gPhiPiRatio_EPOSNew_UrQMDOn, gRatioPhiPi_Thermal,
+                       kPhi, kPion, 2.0,
+                       0.007, 0.028, "#phi / #pi", "(a)", "", true, false, false, 1.0);
 
-  // drawSpacedRatioPanel(padPhiXiKaon, "hFrame3Panel_PhiXi_ChargedKaon",
-  //                      gRatioPhiXi,
-  //                      gPhiXiRatio_EPOSNew_UrQMDOff, gPhiXiRatio_EPOSNew_UrQMDOn, gRatioPhiXi_Thermal,
-  //                      kPhi, kXi, 1.0,
-  //                      1.1, 4.3, "#phi / #Xi", "(c)", "", false, false, true, 0.95);
+  padPhiPiKaon->cd();
+  TLatex akaon;
+  akaon.SetNDC();
+  akaon.SetTextFont(42);
+  akaon.SetTextSize(0.048);
+  akaon.DrawLatex(0.2, 0.87, "(a)");
 
-  // Export only the three requested combined canvases.
-  // if (isSavePlots)
-  // {
-  //   cMeanPtYieldKstarPhi->SaveAs((plotOutputDirectory + "/ParticleRatios_Observables4_Run3.pdf").c_str());
-  //   cRatioKstarPhiK0s->SaveAs((plotOutputDirectory + "/ParticleRatios_Kstar2_Run3.pdf").c_str());
-  //   cRatioPhiKaonThreePanel->SaveAs((plotOutputDirectory + "/ParticleRatios_Phi3_Run3.pdf").c_str());
-  //   cParticleRatios->SaveAs((plotOutputDirectory + "/ParticleRatios_Combined_Run3.pdf").c_str());
-  // }
+  drawSpacedRatioPanel(padPhiKaon, "hFrame3Panel_PhiKaon",
+                       gRatioPhiK,
+                       gPhiKaRatio_UrQMDOffSmooth, gPhiKaRatio_UrQMDOnSmooth, gRatioPhiKa_Thermal,
+                       kPhi, kKaon, 2.0,
+                       0.07, 0.16, "#phi / K", "(b)", "", false, true, false, 1.40);
+
+  padPhiKaon->cd();
+  TLatex bkaon;
+  bkaon.SetNDC();
+  bkaon.SetTextFont(42);
+  bkaon.SetTextSize(0.048);
+  bkaon.DrawLatex(0.23, 0.87, "(b)");
+
+  drawSpacedRatioPanel(padPhiXiKaon, "hFrame3Panel_PhiXi_ChargedKaon",
+                       gRatioPhiXi,
+                       gPhiXiRatio_EPOSNew_UrQMDOff, gPhiXiRatio_EPOSNew_UrQMDOn, gRatioPhiXi_Thermal,
+                       kPhi, kXi, 1.0,
+                       1.1, 4.3, "#phi / #Xi", "(c)", "", false, false, true, 0.95);
+
+  padPhiXiKaon->cd();
+  TLatex ckaon;
+  ckaon.SetNDC();
+  ckaon.SetTextFont(42);
+  ckaon.SetTextSize(0.048);
+  ckaon.DrawLatex(0.18, 0.87, "(c)");
+
+  if (isSavePlots)
+  {
+    cRatioKstarPhiKaon->SaveAs((plotOutputDirectory + "/ParticleRatios_Kstar2_Run3.pdf").c_str());
+    cRatioPhiKaonThreePanel->SaveAs((plotOutputDirectory + "/ParticleRatios_Phi3_Run3.pdf").c_str());
+  }
 }
 
 // GRAPH HELPERS: ratios, input access, scaling, and multiplicity normalization

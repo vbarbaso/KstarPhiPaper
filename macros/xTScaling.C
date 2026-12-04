@@ -1347,7 +1347,7 @@ namespace CrossSectionPlot
         c->SetLogy();
 
         auto *frame = c->DrawFrame(
-            0.0, 1.e-8, 30.0, 15.0);
+            0.0, 2.e-9, 30.0, 15.0);
 
         SetHistStyle(frame);
 
@@ -1381,11 +1381,11 @@ namespace CrossSectionPlot
         // Legend
         // ------------------------------------------------------------
 
-        auto *legend = new TLegend(0.61, 0.75, 0.9, 0.92);
+        auto *legend = new TLegend(0.55, 0.55, 0.85, 0.75);
         SetLegend(legend);
         legend->SetTextSize(0.045);
-        legend->AddEntry(kstarStat, "K*^{0} + #bar{K*}^{0}", "p");
-        legend->AddEntry(phiStat, "#phi", "p");
+        legend->AddEntry(kstar.stat, "K*^{0} + #bar{K*}^{0}", "p");
+        legend->AddEntry(phi.stat, "#phi", "p");
         legend->AddEntry(fitLegend, "Levy-Tsallis fit", "l");
         legend->Draw();
 
@@ -1396,15 +1396,14 @@ namespace CrossSectionPlot
         TLatex label;
         label.SetNDC();
         label.SetTextFont(42);
-
-        label.SetTextSize(0.042);
-        label.DrawLatex(0.3, 0.89, "#bf{ALICE}");
-
+        label.SetTextSize(0.055);
+        label.DrawLatex(0.45, 0.87, "#bf{ALICE}");
         label.SetTextSize(0.045);
         label.DrawLatex(0.45, 0.81, "pp, #sqrt{s} = 13.6 TeV, |y| < 0.5");
 
-        label.SetTextSize(0.038);
-        label.DrawLatex(0.25, 0.19, "Global norm. unc. 2.6% (not shown)");
+        label.SetTextSize(0.035);
+        label.DrawLatex(0.25, 0.23, "Uncertainties: #sqrt{stat.^{2} + sys.^{2}}");
+        label.DrawLatex(0.25, 0.18, "Global norm. unc. 2.6% (not shown)");
 
         c->SaveAs("../figures/KstarPhi_InvariantCrossSection_13p6TeV.pdf");
     }
