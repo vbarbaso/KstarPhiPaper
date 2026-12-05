@@ -527,6 +527,19 @@ namespace KstarXT
             allXT->Fit(fitXT, "REBMS0");
             fitXT->Draw("SAME");
 
+            SetFunctionStyle(fitXT, kBlack, 1.0, 2, 1);
+            TFitResultPtr fitResultXT = allXT->Fit(fitXT, "REBMS0");
+
+            if (fitXT->GetNDF() > 0)
+            {
+                std::cout << "Kstar power-law fit Chi2/NDF = "
+                          << fitXT->GetChisquare() << " / " << fitXT->GetNDF()
+                          << " (" << fitXT->GetChisquare() / fitXT->GetNDF() << ")"
+                          << std::endl;
+            }
+
+            fitXT->Draw("SAME");
+
             auto *legendXT = new TLegend(0.2, 0.18, 0.5, 0.5);
             SetLegend(legendXT);
             legendXT->SetTextSize(0.032);
@@ -933,10 +946,27 @@ namespace PhiXT
 
             SetFunctionStyle(fitPower, kBlack, 1.0, 2, 1);
 
+            // TFitResultPtr fitResult = mg->Fit(fitPower, "RQS");
+
+            // if (static_cast<int>(fitResult) == 0)
+            //     fitPower->Draw("SAME");
+            // else
+            //     std::cerr << "Phi xT power-law fit status: "
+            //               << static_cast<int>(fitResult) << std::endl;
+
             TFitResultPtr fitResult = mg->Fit(fitPower, "RQS");
 
             if (static_cast<int>(fitResult) == 0)
+            {
                 fitPower->Draw("SAME");
+                if (fitPower->GetNDF() > 0)
+                {
+                    std::cout << "Phi power-law fit Chi2/NDF = "
+                              << fitPower->GetChisquare() << " / " << fitPower->GetNDF()
+                              << " (" << fitPower->GetChisquare() / fitPower->GetNDF() << ")"
+                              << std::endl;
+                }
+            }
             else
                 std::cerr << "Phi xT power-law fit status: "
                           << static_cast<int>(fitResult) << std::endl;

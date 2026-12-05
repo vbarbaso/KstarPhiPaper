@@ -1387,6 +1387,13 @@ void ParticleRatios()
   panelC.SetTextSize(0.055);
   panelC.DrawLatex(0.25, 0.9, "(c) K*^{0} ");
 
+  // TLatex uncertaintyLabel;
+  // uncertaintyLabel.SetNDC();
+  // uncertaintyLabel.SetTextFont(42);
+  // uncertaintyLabel.SetTextSize(0.045);
+  // uncertaintyLabel.DrawLatex(0.35, 0.26, "Uncertainties:");
+  // uncertaintyLabel.DrawLatex(0.25, 0.21, "Stat. (bars), Total Sys. (open boxes), Uncorr. Sys. (shaded boxes)");
+
   pYieldPhi->cd();
   drawObservablePanel(gPad, "hFrameMeanPtYieldKstarPhi_PhiYield",
                       gMYieldPhiRun3, gMYieldPhiRun2,
