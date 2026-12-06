@@ -302,6 +302,41 @@ void ParticleRatios()
     gPhiPiRatio_7TeV[i] = GetGraph(fpp7TeV, Form("gPhi_PiRatio%s", uncertaintySuffix));
   }
 
+  auto PrintObservableTable = [](const string &label, TGraphErrors **graphs)
+  {
+    if (!graphs || !graphs[0] || !graphs[1] || !graphs[2])
+    {
+      cout << "Error: Missing graphs for " << label << endl;
+      return;
+    }
+
+    const int nPoints = graphs[0]->GetN();
+    cout << "\n============================================================" << endl;
+    cout << " " << label << " (dNch/deta : value +- stat +- sys +- sysUncorr)" << endl;
+    cout << "============================================================" << endl;
+
+    for (int i = 0; i < nPoints; ++i)
+    {
+      double x = 0.0, y = 0.0;
+      graphs[0]->GetPoint(i, x, y);
+
+      const double statErr = graphs[0]->GetErrorY(i);
+      const double sysErr = graphs[1]->GetErrorY(i);
+      const double sysUncorrErr = graphs[2]->GetErrorY(i);
+
+      cout << fixed << setprecision(2) << "dNch/deta = " << setw(6) << x << " : "
+           << setprecision(5) << y
+           << " +- " << statErr
+           << " +- " << sysErr
+           << " +- " << sysUncorrErr << endl;
+    }
+    cout << defaultfloat;
+  };
+  PrintObservableTable("K*0 dN/dy (Run 3)", gMYieldKstar);
+  PrintObservableTable("K*0 <pT> (Run 3)", gMPtKstar);
+  PrintObservableTable("Phi dN/dy (Run 3)", gMYieldPhiRun3);
+  PrintObservableTable("Phi <pT> (Run 3)", gMPtPhiRun3);
+
   // MODEL INPUTS AND LOADING: Pythia Hyperloop
   //================================================
   //==============Models from hyperloop outputs======
