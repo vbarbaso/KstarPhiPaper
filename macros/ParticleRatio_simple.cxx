@@ -9,7 +9,7 @@
 #include <TLatex.h>
 #include <TGraphErrors.h>
 #include <TString.h>
-#include "StyleProposal.h"
+#include "../include/StyleProposal.h"
 using namespace std;
 
 //--------Important info---------------------//
