@@ -302,6 +302,41 @@ void ParticleRatios()
     gPhiPiRatio_7TeV[i] = GetGraph(fpp7TeV, Form("gPhi_PiRatio%s", uncertaintySuffix));
   }
 
+  auto PrintObservableTable = [](const string &label, TGraphErrors **graphs)
+  {
+    if (!graphs || !graphs[0] || !graphs[1] || !graphs[2])
+    {
+      cout << "Error: Missing graphs for " << label << endl;
+      return;
+    }
+
+    const int nPoints = graphs[0]->GetN();
+    cout << "\n============================================================" << endl;
+    cout << " " << label << " (dNch/deta : value +- stat +- sys +- sysUncorr)" << endl;
+    cout << "============================================================" << endl;
+
+    for (int i = 0; i < nPoints; ++i)
+    {
+      double x = 0.0, y = 0.0;
+      graphs[0]->GetPoint(i, x, y);
+
+      const double statErr = graphs[0]->GetErrorY(i);
+      const double sysErr = graphs[1]->GetErrorY(i);
+      const double sysUncorrErr = graphs[2]->GetErrorY(i);
+
+      cout << fixed << setprecision(2) << "dNch/deta = " << setw(6) << x << " : "
+           << setprecision(5) << y
+           << " +- " << statErr
+           << " +- " << sysErr
+           << " +- " << sysUncorrErr << endl;
+    }
+    cout << defaultfloat;
+  };
+  PrintObservableTable("K*0 dN/dy (Run 3)", gMYieldKstar);
+  PrintObservableTable("K*0 <pT> (Run 3)", gMPtKstar);
+  PrintObservableTable("Phi dN/dy (Run 3)", gMYieldPhiRun3);
+  PrintObservableTable("Phi <pT> (Run 3)", gMPtPhiRun3);
+
   // MODEL INPUTS AND LOADING: Pythia Hyperloop
   //================================================
   //==============Models from hyperloop outputs======
@@ -347,8 +382,8 @@ void ParticleRatios()
       {PaperColors::GetROOTColor(PaperColors::kMonash), 1, 2, "Pythia Monash"},    // Pythia Monash
       {PaperColors::GetROOTColor(PaperColors::kRopes), 2, 2, "Pythia Ropes"},      // Pythia Ropes
       {PaperColors::GetROOTColor(PaperColors::kShoving), 3, 2, "Pythia Shoving"},  // Pythia Shoving
-      {PaperColors::GetROOTColor(PaperColors::kEPOS), 7, 2, "EPOS4"},              // EPOS4
       {PaperColors::GetROOTColor(PaperColors::kEPOSUrQMD), 9, 2, "EPOS4 + UrQMD"}, // EPOS4 with UrQMD
+      {PaperColors::GetROOTColor(PaperColors::kEPOS), 7, 2, "EPOS4"},              // EPOS4
       {PaperColors::GetROOTColor(PaperColors::kThermal), 5, 2, "Thermal model"},   // Thermal model
   };
 

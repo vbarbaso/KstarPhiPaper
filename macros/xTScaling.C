@@ -540,9 +540,9 @@ namespace KstarXT
 
             fitXT->Draw("SAME");
 
-            auto *legendXT = new TLegend(0.2, 0.18, 0.5, 0.5);
+            auto *legendXT = new TLegend(0.22, 0.18, 0.5, 0.58);
             SetLegend(legendXT);
-            legendXT->SetTextSize(0.032);
+            legendXT->SetTextSize(0.04);
 
             for (int j = 0; j < 6; ++j)
                 legendXT->AddEntry(xGraphs[j], XTStyle::energyLabels[j], "p");
@@ -995,6 +995,8 @@ namespace PhiXT
 
             labelXT.SetTextSize(0.065);
             labelXT.DrawLatex(0.74, 0.88, "#phi");
+            labelXT.SetTextSize(0.04);
+            labelXT.DrawLatex(0.06, 0.2, "Uncertainties: #sqrt{stat.^{2} + sys.^{2}}");
         }
     }
 } // namespace PhiXT
@@ -1432,7 +1434,8 @@ namespace CrossSectionPlot
         label.DrawLatex(0.45, 0.81, "pp, #sqrt{s} = 13.6 TeV, |y| < 0.5");
 
         label.SetTextSize(0.035);
-        label.DrawLatex(0.25, 0.23, "Uncertainties: #sqrt{stat.^{2} + sys.^{2}}");
+        // label.DrawLatex(0.25, 0.23, "Uncertainties: #sqrt{stat.^{2} + sys.^{2}}");
+        label.DrawLatex(0.25, 0.23, "Uncertainties: stat. (bars), sys. (boxes)");
         label.DrawLatex(0.25, 0.18, "Global norm. unc. 2.6% (not shown)");
 
         c->SaveAs("../figures/KstarPhi_InvariantCrossSection_13p6TeV.pdf");
