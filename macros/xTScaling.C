@@ -540,9 +540,9 @@ namespace KstarXT
 
             fitXT->Draw("SAME");
 
-            auto *legendXT = new TLegend(0.2, 0.18, 0.5, 0.5);
+            auto *legendXT = new TLegend(0.22, 0.18, 0.5, 0.58);
             SetLegend(legendXT);
-            legendXT->SetTextSize(0.032);
+            legendXT->SetTextSize(0.04);
 
             for (int j = 0; j < 6; ++j)
                 legendXT->AddEntry(xGraphs[j], XTStyle::energyLabels[j], "p");
