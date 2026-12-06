@@ -382,8 +382,8 @@ void ParticleRatios()
       {PaperColors::GetROOTColor(PaperColors::kMonash), 1, 2, "Pythia Monash"},    // Pythia Monash
       {PaperColors::GetROOTColor(PaperColors::kRopes), 2, 2, "Pythia Ropes"},      // Pythia Ropes
       {PaperColors::GetROOTColor(PaperColors::kShoving), 3, 2, "Pythia Shoving"},  // Pythia Shoving
-      {PaperColors::GetROOTColor(PaperColors::kEPOS), 7, 2, "EPOS4"},              // EPOS4
       {PaperColors::GetROOTColor(PaperColors::kEPOSUrQMD), 9, 2, "EPOS4 + UrQMD"}, // EPOS4 with UrQMD
+      {PaperColors::GetROOTColor(PaperColors::kEPOS), 7, 2, "EPOS4"},              // EPOS4
       {PaperColors::GetROOTColor(PaperColors::kThermal), 5, 2, "Thermal model"},   // Thermal model
   };
 
