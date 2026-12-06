@@ -3,6 +3,7 @@
 #include "../include/StyleProposal.h"
 #include "../include/YieldMean.C"
 #include "../include/style.h"
+#include "../include/StyleProposal.h"
 using namespace std;
 
 void canvas_style(TCanvas *c, double &pad1Size, double &pad2Size, double &pad3Size);
@@ -30,7 +31,7 @@ void pT_differentialRatio_KstarPhi()
     gStyle->SetOptStat(0);
 
     TFile *fKstar = OpenFile("../inputs/Kstar0_136/KstarSpectra.root");
-    TFile *fPhi = OpenFile("../inputs/PhiResults/PhiAnalysisResults_pprun3.root");
+    TFile *fPhi = OpenFile("../inputs/Phi_136/inelgr0/PhiAnalysisResults.root");
 
     TH1F *hKstar_statHM = (TH1F *)fKstar->Get("SpectraStat_0_1");
     TH1F *hKstar_sysHM = (TH1F *)fKstar->Get("SpectraSys_0_1");
@@ -116,7 +117,7 @@ void pT_differentialRatio_KstarPhi()
     legend->SetTextSize(0.03);
     legend->SetHeader("FT0M: 0-1%");
     legend->AddEntry(hKstar_statHM, "K*(892)^{0}", "p");
-    legend->AddEntry(hPhi_statHM, "K^{0}_{S}", "p");
+    legend->AddEntry(hPhi_statHM, "#phi", "p");
     legend->AddEntry(fitFcn1, "Levy-Tsallis", "l");
     legend->Draw();
 
@@ -148,7 +149,7 @@ void pT_differentialRatio_KstarPhi()
     legend2->SetTextSize(0.03);
     legend2->SetHeader("FT0M: 70-100%");
     legend2->AddEntry(hKstar_statLM, "K*(892)^{0}", "p");
-    legend2->AddEntry(hPhi_statLM, "K^{0}_{S}", "p");
+    legend2->AddEntry(hPhi_statLM, "#phi", "p");
     legend2->AddEntry(fitFcn2, "Levy-Tsallis", "l");
     legend2->Draw();
 
@@ -419,62 +420,54 @@ void pT_differentialRatio_KstarPhi()
         hKstarK0sRatioLM_Uncorr->SetBinError(ibin, ratio_sysUncorr_errLM);
     }
 
-    TCanvas *cRatio = new TCanvas("cRatio", "cRatio", 850, 720);
-    SetCanvasStyle(cRatio, 0.16, 0.06, 0.06, 0.13);
+    TCanvas *cRatio = new TCanvas("cRatio", "cRatio", 800, 790);
+    SetPad(cRatio);
     double pad1Size, pad2Size, pad3Size;
     canvas_style(cRatio, pad1Size, pad2Size, pad3Size);
     cRatio->cd(1);
 
-    SetHistoQA(hKstarK0sRatioHM_stat);
+    SetHistStyle(hKstarK0sRatioHM_stat, kColorsMult[0], 1.0, 20, 1.45, 2, 1);
     hKstarK0sRatioHM_stat->GetYaxis()->SetTitle("K^{*0} / #phi");
+    hKstarK0sRatioHM_stat->GetYaxis()->CenterTitle(false);
     hKstarK0sRatioHM_stat->GetXaxis()->SetTitle("#it{p}_{T} (GeV/#it{c})");
-    hKstarK0sRatioHM_stat->SetMarkerStyle(20);
-    hKstarK0sRatioHM_stat->SetMarkerSize(1.45);
     hKstarK0sRatioHM_stat->GetYaxis()->SetTitleOffset(1.60 * pad1Size);
     hKstarK0sRatioHM_stat->GetYaxis()->SetTitleSize(0.04 / pad1Size);
     hKstarK0sRatioHM_stat->GetXaxis()->SetTitleSize(0.04 / pad1Size);
     hKstarK0sRatioHM_stat->GetYaxis()->SetLabelSize(0.04 / pad1Size);
     hKstarK0sRatioHM_stat->GetXaxis()->SetLabelSize(0.04 / pad1Size);
-    // hKstarK0sRatioHM_stat->GetYaxis()->SetRangeUser(-2.8, 9.25);
-    // hKstarK0sRatioHM_stat->GetYaxis()->SetRangeUser(0.8, 5.25);
-    hKstarK0sRatioHM_stat->GetYaxis()->SetRangeUser(1.52, 3.85);
+
+    hKstarK0sRatioHM_stat->GetXaxis()->SetTickLength(0.03);
+    hKstarK0sRatioHM_stat->GetYaxis()->SetTickLength(0.02);
+
+    hKstarK0sRatioHM_stat->GetYaxis()->SetRangeUser(1.82, 3.85);
     hKstarK0sRatioHM_stat->GetXaxis()->SetRangeUser(0.5, 6.0);
-    hKstarK0sRatioHM_stat->SetMarkerColor(kRed + 1);
-    hKstarK0sRatioHM_stat->SetLineColor(kRed + 1);
-    hKstarK0sRatioHM_stat->GetYaxis()->SetNdivisions(505);
+
+    // hKstarK0sRatioHM_stat->GetYaxis()->SetNdivisions(505);
     hKstarK0sRatioHM_stat->Draw("pe");
-    SetHistoQA(hKstarK0sRatioHM_sys);
+
+    SetHistStyle(hKstarK0sRatioHM_sys, kColorsMult[0], 1.0, 20, 1.45, 2, 1);
     hKstarK0sRatioHM_sys->SetFillStyle(0);
-    hKstarK0sRatioHM_sys->SetLineColor(kRed + 1);
-    hKstarK0sRatioHM_sys->SetMarkerColor(kRed + 1);
     hKstarK0sRatioHM_sys->Draw("e2 same");
+
+    SetHistStyle(hKstarK0sRatioHM_Uncorr, kColorsMult[0], 0.35, 20, 1.45, 2, 1);
+    hKstarK0sRatioHM_Uncorr->SetFillColorAlpha(kColorsMult[0], 0.35);
     hKstarK0sRatioHM_Uncorr->SetFillStyle(1001);
-    hKstarK0sRatioHM_Uncorr->SetMarkerStyle(20);
-    hKstarK0sRatioHM_Uncorr->SetMarkerColor(kRed + 1);
-    hKstarK0sRatioHM_Uncorr->SetFillColorAlpha(kRed + 1, 0.35);
     hKstarK0sRatioHM_Uncorr->Draw("e2 same");
 
-    SetHistoQA(hKstarK0sRatioLM_stat);
-    SetHistoQA(hKstarK0sRatioLM_sys);
-    hKstarK0sRatioLM_stat->SetMarkerStyle(21);
-    hKstarK0sRatioLM_stat->SetMarkerSize(1.45);
-    hKstarK0sRatioLM_stat->SetMarkerColor(kBlue + 1);
-    hKstarK0sRatioLM_stat->SetLineColor(kBlue + 1);
+    SetHistStyle(hKstarK0sRatioLM_stat, kColorsMult[9], 1.0, 21, 1.45, 2, 1);
     hKstarK0sRatioLM_stat->Draw("pe same");
+
+    SetHistStyle(hKstarK0sRatioLM_sys, kColorsMult[9], 1.0, 21, 1.45, 2, 1);
     hKstarK0sRatioLM_sys->SetFillStyle(0);
-    hKstarK0sRatioLM_sys->SetLineColor(kBlue + 1);
-    hKstarK0sRatioLM_sys->SetMarkerColor(kBlue + 1);
     hKstarK0sRatioLM_sys->Draw("e2 same");
+
+    SetHistStyle(hKstarK0sRatioLM_Uncorr, kColorsMult[9], 0.35, 21, 1.45, 2, 1);
     hKstarK0sRatioLM_Uncorr->SetFillStyle(1001);
-    hKstarK0sRatioLM_Uncorr->SetMarkerStyle(21);
-    hKstarK0sRatioLM_Uncorr->SetMarkerColor(kBlue + 1);
-    hKstarK0sRatioLM_Uncorr->SetFillColorAlpha(kBlue + 1, 0.35);
+    hKstarK0sRatioLM_Uncorr->SetFillColorAlpha(kColorsMult[9], 0.35);
     hKstarK0sRatioLM_Uncorr->Draw("e2 same");
 
     // Now open the spectra file in EPOS
-    // TFile *fEPOS_spectra = OpenFile("/home/sawan/Storage/EPOS4_Resonance/yield_outfile_latest2.root");
-    // TFile *fEPOS_spectra = OpenFile("/home/sawan/Storage/EPOS4_Resonance/yield_outfile_light_oct2026_fixed.root");
-    TFile *fEPOS_spectra = OpenFile("/home/sawan/Storage/EPOS4_Resonance/yield_outfile_light_Bongfix4.root");
+    TFile *fEPOS_spectra = OpenFile("../inputs/EPOS/yield_outfile_light_Bongfix4.root");
 
     TH1F *hEPOS_UrQMDOFF_KstarHM = (TH1F *)fEPOS_spectra->Get("Kstar_Mult_Spectra_OFF/hKstar_Pt_OFF_Cent9");
     TH1F *hEPOS_UrQMDOFF_KstarLM = (TH1F *)fEPOS_spectra->Get("Kstar_Mult_Spectra_OFF/hKstar_Pt_OFF_Cent0");
@@ -632,11 +625,11 @@ void pT_differentialRatio_KstarPhi()
     }
 
     // TLegend *legendRatio = new TLegend(0.5, 0.02, 0.80, 0.22);
-    TLegend *legendRatio = new TLegend(0.5, 0.06, 0.80, 0.19);
+    TLegend *legendRatio = new TLegend(0.5, 0.43, 0.80, 0.63);
     legendRatio->SetBorderSize(0);
     legendRatio->SetFillStyle(0);
     legendRatio->SetTextFont(42);
-    legendRatio->SetTextSize(0.05);
+    legendRatio->SetTextSize(0.075);
     legendRatio->AddEntry(hKstarK0sRatioHM_stat, "FT0M: 0-1%", "p");
     legendRatio->AddEntry(hKstarK0sRatioLM_stat, "FT0M: 70-100%", "p");
     if (plotEPOS)
@@ -648,38 +641,40 @@ void pT_differentialRatio_KstarPhi()
     }
     legendRatio->Draw();
 
-    lat.SetTextSize(0.055);
-    lat.SetTextFont(22);
-    lat.DrawLatex(0.66, 0.88, "ALICE");
+    lat.SetTextSize(0.085);
     lat.SetTextFont(42);
-    lat.DrawLatex(0.66, 0.80, "|y| < 0.5");
-    lat.DrawLatex(0.66, 0.72, "pp #sqrt{#it{s}} = 13.6 TeV");
+    lat.DrawLatex(0.5, 0.78, "#bf{ALICE}");
+
+    lat.SetTextSize(0.075);
+    lat.DrawLatex(0.5, 0.68, "pp, #sqrt{#it{s}} = 13.6 TeV, |y| < 0.5");
 
     cRatio->cd(2);
     TH1F *hDoubleRatioStat = (TH1F *)hKstarK0sRatioHM_stat->Clone("hDoubleRatioStat");
     hDoubleRatioStat->Divide(hKstarK0sRatioLM_stat);
     TH1F *hDoubleRatioSys = (TH1F *)hKstarK0sRatioHM_Uncorr->Clone("hDoubleRatioSys");
     hDoubleRatioSys->Divide(hKstarK0sRatioLM_Uncorr);
-    SetHistoQA(hDoubleRatioStat);
+
+    SetHistStyle(hDoubleRatioStat, kGray + 2, 1.0, 20, 1.45, 2, 1);
     hDoubleRatioStat->GetYaxis()->SetTitle("#frac{High mult.}{Low mult.}");
+    hDoubleRatioStat->GetYaxis()->CenterTitle(true);
     hDoubleRatioStat->GetXaxis()->SetTitle("#it{p}_{T} (GeV/#it{c})");
-    hDoubleRatioStat->SetMarkerStyle(20);
-    hDoubleRatioStat->SetMarkerSize(1.45);
+
     hDoubleRatioStat->GetYaxis()->SetTitleOffset(1.90 * pad2Size);
     hDoubleRatioStat->GetYaxis()->SetTitleSize(0.035 / pad2Size);
     hDoubleRatioStat->GetXaxis()->SetTitleSize(0.04 / pad2Size);
     hDoubleRatioStat->GetYaxis()->SetLabelSize(0.04 / pad2Size);
     hDoubleRatioStat->GetXaxis()->SetLabelSize(0.04 / pad2Size);
-    hDoubleRatioStat->GetYaxis()->SetRangeUser(0.53, 1.25);
+
+    hDoubleRatioStat->GetXaxis()->SetTickLength(0.06);
+    hDoubleRatioStat->GetYaxis()->SetTickLength(0.02);
+
+    hDoubleRatioStat->GetYaxis()->SetRangeUser(0.63, 1.25);
     hDoubleRatioStat->GetXaxis()->SetRangeUser(0.5, 6.0);
-    hDoubleRatioStat->SetMarkerColor(kRed + 1);
-    hDoubleRatioStat->SetLineColor(kRed + 1);
-    hDoubleRatioStat->GetYaxis()->SetNdivisions(505);
+
     hDoubleRatioStat->Draw("pe");
-    SetHistoQA(hDoubleRatioSys);
+
+    SetHistStyle(hDoubleRatioSys, kGray + 2, 1.0, 20, 1.45, 2, 1);
     hDoubleRatioSys->SetFillStyle(0);
-    hDoubleRatioSys->SetLineColor(kRed + 1);
-    hDoubleRatioSys->SetMarkerColor(kRed + 1);
     hDoubleRatioSys->Draw("e2 same");
 
     TH1F *hRatio_HM_LM = (TH1F *)hEPOS_UrQMDOFF_KstarK0sRatioHM->Clone("hRatio_HM_LM");
@@ -701,7 +696,7 @@ void pT_differentialRatio_KstarPhi()
     }
 
     TLine *line = new TLine(0.5, 1.0, 6.0, 1.0);
-    line->SetLineColor(kGray + 1);
+    line->SetLineColor(kBlack);
     line->SetLineStyle(2);
     line->SetLineWidth(2);
     line->Draw();
@@ -739,22 +734,25 @@ void pT_differentialRatio_KstarPhi()
 
     SetHistoQA(hSignificance);
     hSignificance->SetTitle("");
-    hSignificance->SetLineColor(kRed + 1);
+    hSignificance->SetLineColor(kGray + 2);
 
     hSignificance->GetYaxis()->SetTitle("n#sigma");
     hSignificance->GetXaxis()->SetTitle("#it{p}_{T} (GeV/#it{c})");
+    hSignificance->GetXaxis()->CenterTitle(false);
 
     hSignificance->GetYaxis()->SetTitleSize(0.04 / pad3Size);
-    hSignificance->GetYaxis()->SetLabelSize(0.035 / pad3Size);
-    hSignificance->GetXaxis()->SetTitleSize(0.04 / pad3Size);
-    hSignificance->GetXaxis()->SetLabelSize(0.035 / pad3Size);
+    hSignificance->GetYaxis()->SetLabelSize(0.13);
+
+    hSignificance->GetXaxis()->SetTitleSize(0.13);
+    hSignificance->GetXaxis()->SetLabelSize(0.13);
+
+    hSignificance->GetXaxis()->SetTickLength(0.04);
+    hSignificance->GetYaxis()->SetTickLength(0.03);
 
     hSignificance->GetXaxis()->SetRangeUser(0.5, 6.0);
     hSignificance->GetYaxis()->SetTitleOffset(1.60 * pad3Size);
-    hSignificance->GetYaxis()->SetNdivisions(505);
 
-    hSignificance->SetMinimum(0.0);
-    hSignificance->SetMaximum(4.8);
+    hSignificance->GetYaxis()->SetRangeUser(0.0, 3.6);
 
     hSignificance->Draw("HIST");
 
@@ -764,12 +762,13 @@ void pT_differentialRatio_KstarPhi()
         cout << "Bin " << i << ", pT = " << hSignificance->GetXaxis()->GetBinCenter(i) << ", Significance = " << hSignificance->GetBinContent(i) << endl;
     }
 
-    cRatio->SaveAs("../figures/pTDiff_Ratios/KstarPhiRatio.pdf");
+    cRatio->SaveAs("../figures/KstarPhiDifferentialRatio.pdf");
 }
 
 void canvas_style(TCanvas *c, double &pad1Size, double &pad2Size, double &pad3Size)
 {
-    SetCanvasStyle(c, 0.15, 0.005, 0.05, 0.15);
+    // SetCanvasStyle(c, 0.15, 0.005, 0.05, 0.15);
+    // SetPad(c);
 
     c->Divide(1, 3, 0, 0);
 
@@ -778,9 +777,9 @@ void canvas_style(TCanvas *c, double &pad1Size, double &pad2Size, double &pad3Si
     TPad *pad3 = (TPad *)c->GetPad(3);
 
     // Relative pad heights
-    pad1Size = 0.60;
-    pad2Size = 0.15;
-    pad3Size = 0.25;
+    pad1Size = 0.47;
+    pad2Size = 0.21;
+    pad3Size = 0.32;
 
     // Set pad positions: (x1, y1, x2, y2)
     pad1->SetPad(0, pad2Size + pad3Size, 1, 1);
@@ -788,9 +787,9 @@ void canvas_style(TCanvas *c, double &pad1Size, double &pad2Size, double &pad3Si
     pad3->SetPad(0, 0, 1, pad3Size);
 
     // Right margins
-    pad1->SetRightMargin(0.02);
-    pad2->SetRightMargin(0.02);
-    pad3->SetRightMargin(0.02);
+    pad1->SetRightMargin(0.05);
+    pad2->SetRightMargin(0.05);
+    pad3->SetRightMargin(0.05);
 
     // Left margins
     pad1->SetLeftMargin(0.14);
@@ -798,14 +797,14 @@ void canvas_style(TCanvas *c, double &pad1Size, double &pad2Size, double &pad3Si
     pad3->SetLeftMargin(0.14);
 
     // Top margins
-    pad1->SetTopMargin(0.02);
+    pad1->SetTopMargin(0.1);
     pad2->SetTopMargin(0.001);
     pad3->SetTopMargin(0.00);
 
     // Bottom margins
     pad1->SetBottomMargin(0.001);
     pad2->SetBottomMargin(0.00);
-    pad3->SetBottomMargin(0.43);
+    pad3->SetBottomMargin(0.35);
 
     // Ticks on all pads
     pad1->SetTickx(1);
