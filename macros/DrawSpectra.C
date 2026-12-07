@@ -308,9 +308,9 @@ namespace
         txt->SetTextAlign(31);
         txt->SetTextSize(.035);
         txt->SetTextFont(42);
-        txt->AddText("#bf{ALICE}");
-        txt->AddText("pp, 13.6 TeV");
-        txt->AddText("|y| < 0.5");
+        // txt->AddText("#bf{ALICE}");
+        // txt->AddText("pp, 13.6 TeV");
+        // txt->AddText("|y| < 0.5");
         txt->AddText(s.label);
 
         txt->Draw();
@@ -675,12 +675,12 @@ void DrawCombined(const Species &ks, const Species &phi,
             latex.SetNDC();
             latex.SetTextFont(42);
             latex.SetTextSize(0.065);
-            latex.DrawLatex(0.75, 0.87, "#bf{ALICE}");
+            // latex.DrawLatex(0.75, 0.87, "#bf{ALICE}");
             latex.SetTextSize(0.045);
-            latex.DrawLatex(0.445, 0.805, "pp, #sqrt{#it{s}} = 13.6 TeV, |#it{y}| < 0.5");
+            // latex.DrawLatex(0.445, 0.805, "pp, #sqrt{#it{s}} = 13.6 TeV, |#it{y}| < 0.5");
             // latex.DrawLatex(0.78, 0.79, "|y| < 0.5");
-            latex.SetTextSize(0.05);
-            latex.DrawLatex(0.78, 0.74, s.label);
+            latex.SetTextSize(0.065);
+            latex.DrawLatex(0.24, 0.27, s.label);
 
             latex.SetTextSize(0.03);
             // latex.DrawLatex(0.05, 0.03, "Uncertainties: stat. (bars), sys. (boxes)");
@@ -691,7 +691,11 @@ void DrawCombined(const Species &ks, const Species &phi,
             KstarLabel.SetNDC();
             KstarLabel.SetTextFont(42);
             KstarLabel.SetTextSize(0.05);
-            KstarLabel.DrawLatex(0.82, 0.88, s.label);
+            KstarLabel.DrawLatex(0.65, 0.89, "ALICE Preliminary");
+            KstarLabel.DrawLatex(0.65, 0.82, "pp, #sqrt{#it{s}} = 13.6 TeV");
+            KstarLabel.DrawLatex(0.65, 0.75, "|#it{y}| < 0.5");
+            KstarLabel.SetTextSize(0.065);
+            KstarLabel.DrawLatex(0.26, 0.27, s.label);
         }
 
         // --------------------------------------------------------
@@ -840,7 +844,7 @@ void DrawSpectra(const char *phiFileName = kPhiFileDefault,
     }
 
     Species phi;
-    phi.label = "#phi(1020)";
+    phi.label = "#phi";
     phi.mass = kPhiMass;
 
     for (int i = 0; i < 10; ++i)
@@ -871,7 +875,7 @@ void DrawSpectra(const char *phiFileName = kPhiFileDefault,
     }
 
     Species ks;
-    ks.label = "K^{*0}(892)";
+    ks.label = "K^{*0}";
     ks.mass = kKstarMass;
     const char *classes[11] = {"0_1", "1_5", "5_10", "10_15", "15_20", "20_30", "30_40", "40_50", "50_70", "70_100", "0_100"};
 

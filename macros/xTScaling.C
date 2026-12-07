@@ -516,8 +516,7 @@ namespace KstarXT
                 }
             }
 
-            auto *fitXT = new TF1("kstar_xt_power",
-                                  "[0]*pow(x,[1])*pow(1+x,[2])", 1.6e-3, 9.e-3);
+            auto *fitXT = new TF1("kstar_xt_power", "[0]*pow(x,[1])*pow(1+x,[2])", 1.6e-3, 9.e-3);
             fitXT->SetParameters(1.8, -6.0, 5.0);
             fitXT->SetParLimits(0, -1000, 1000);
             fitXT->SetParLimits(1, -10, 10);
@@ -542,7 +541,7 @@ namespace KstarXT
 
             auto *legendXT = new TLegend(0.22, 0.18, 0.5, 0.58);
             SetLegend(legendXT);
-            legendXT->SetTextSize(0.04);
+            legendXT->SetTextSize(0.045);
 
             for (int j = 0; j < 6; ++j)
                 legendXT->AddEntry(xGraphs[j], XTStyle::energyLabels[j], "p");
@@ -559,8 +558,11 @@ namespace KstarXT
             // xLabel.SetTextSize(0.045);
             // xLabel.DrawLatex(0.74, 0.81, "pp, |y| < 0.5");
 
+            xLabel.SetTextSize(0.05);
+            xLabel.DrawLatex(0.58, 0.88, "ALICE Preliminary");
+            xLabel.DrawLatex(0.68, 0.80, "pp, |y| < 0.5");
             xLabel.SetTextSize(0.065);
-            xLabel.DrawLatex(0.87, 0.87, "K*^{0}");
+            xLabel.DrawLatex(0.85, 0.70, "K*^{0}");
         }
     }
 } // namespace KstarXT
@@ -994,7 +996,7 @@ namespace PhiXT
             // labelXT.DrawLatex(0.56, 0.74, "pp, |y| < 0.5");
 
             labelXT.SetTextSize(0.065);
-            labelXT.DrawLatex(0.74, 0.88, "#phi");
+            labelXT.DrawLatex(0.72, 0.85, "#phi");
             labelXT.SetTextSize(0.04);
             labelXT.DrawLatex(0.06, 0.2, "Uncertainties: #sqrt{stat.^{2} + sys.^{2}}");
         }
@@ -1416,7 +1418,7 @@ namespace CrossSectionPlot
         auto *legend = new TLegend(0.55, 0.55, 0.85, 0.75);
         SetLegend(legend);
         legend->SetTextSize(0.045);
-        legend->AddEntry(kstar.stat, "K*^{0} + #bar{K*}^{0}", "p");
+        legend->AddEntry(kstar.stat, "K*(892)^{0}", "p");
         legend->AddEntry(phi.stat, "#phi", "p");
         legend->AddEntry(fitLegend, "Levy-Tsallis fit", "l");
         legend->Draw();
@@ -1428,9 +1430,10 @@ namespace CrossSectionPlot
         TLatex label;
         label.SetNDC();
         label.SetTextFont(42);
-        label.SetTextSize(0.055);
-        label.DrawLatex(0.45, 0.87, "#bf{ALICE}");
+        // label.SetTextSize(0.055);
+        // label.DrawLatex(0.45, 0.87, "#bf{ALICE}");
         label.SetTextSize(0.045);
+        label.DrawLatex(0.45, 0.87, "ALICE Preliminary");
         label.DrawLatex(0.45, 0.81, "pp, #sqrt{s} = 13.6 TeV, |y| < 0.5");
 
         label.SetTextSize(0.035);

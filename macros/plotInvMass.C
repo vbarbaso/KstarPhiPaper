@@ -308,15 +308,15 @@ void plotInvMass()
     ltx.SetTextSize(0.055);
 
     // ALICE labels
-    ltx.DrawLatex(0.22, 0.83, "#bf{ALICE}");
+    ltx.DrawLatex(0.22, 0.83, "ALICE Preliminary");
     ltx.DrawLatex(0.22, 0.75, "pp #sqrt{#it{s}} = 13.6 TeV");
     ltx.DrawLatex(0.22, 0.67, "|#it{y}| < 0.5");
 
     // K*0 decay channel and multiplicity class
     ltx.SetTextSize(0.045);
-    ltx.DrawLatex(0.22, 0.17, "K*^{0} (#bar{K}*^{0}) #rightarrow K^{#pm}#pi^{#mp}");
-    ltx.DrawLatex(0.22, 0.11, Form("FT0M class: (%d - %d)%%", (int)multLow, (int)multHigh));
-    ltx.DrawLatex(0.22, 0.05, Form("%.1f < #it{p}_{T} < %.1f GeV/#it{c}", ptLow, ptHigh));
+    ltx.DrawLatex(0.22, 0.21, "K*^{0} (#bar{K}*^{0}) #rightarrow K^{#pm}#pi^{#mp}");
+    ltx.DrawLatex(0.22, 0.14, Form("FT0M class: (%d - %d)%%", (int)multLow, (int)multHigh));
+    ltx.DrawLatex(0.22, 0.07, Form("%.1f < #it{p}_{T} < %.1f GeV/#it{c}", ptLow, ptHigh));
 
     ltx.DrawLatex(0.92, 0.85, "(a)");
 
@@ -482,16 +482,18 @@ void plotInvMass()
 
     // Legend
 
-    TLegend *legPhi1 = new TLegend(0.38, 0.75, 0.73, 0.89);
+    TLegend *legPhi1 = new TLegend(0.32, 0.75, 0.68, 0.89);
     SetLegend(legPhi1);
+    legPhi1->SetTextSize(0.045);
     legPhi1->AddEntry(hPhiSignal, "Unlike-sign pairs", "p");
     legPhi1->AddEntry(hPhiBgNorm, "Rotational background", "p");
 
     legPhi1->Draw();
 
-    ltx.DrawLatex(0.4, 0.17, "#phi #rightarrow K^{+}K^{-}");
-    ltx.DrawLatex(0.4, 0.11, Form("FT0M class: (%d - %d)%%", (int)multLow, (int)multHigh));
-    ltx.DrawLatex(0.4, 0.05, Form("%.1f < #it{p}_{T} < %.1f GeV/#it{c}", phiPtLow, phiPtHigh));
+    ltx.SetTextSize(0.045);
+    ltx.DrawLatex(0.37, 0.21, "#phi #rightarrow K^{+}K^{-}");
+    ltx.DrawLatex(0.37, 0.14, Form("FT0M class: (%d - %d)%%", (int)multLow, (int)multHigh));
+    ltx.DrawLatex(0.37, 0.07, Form("%.1f < #it{p}_{T} < %.1f GeV/#it{c}", phiPtLow, phiPtHigh));
 
     ltx.DrawLatex(0.04, 0.85, "(b)");
 
@@ -537,7 +539,7 @@ void plotInvMass()
 
     hPhiPeak->SetTitle(Form(";M_{KK} (GeV/#it{c}^{2});Counts / (%.3f GeV/#it{c}^{2})", phiBinWidth));
     hPhiPeak->GetXaxis()->SetRangeUser(0.992, 1.058);
-    hPhiPeak->GetYaxis()->SetRangeUser(0.0, hPhiPeak->GetMaximum() * 1.3);
+    hPhiPeak->GetYaxis()->SetRangeUser(0.0, hPhiPeak->GetMaximum() * 1.4);
     hPhiPeak->GetYaxis()->SetTitleOffset(1.3);
 
     SetFunctionStyle(fPhiFit, kRed, 1.0, 2, 1);
@@ -564,8 +566,9 @@ void plotInvMass()
     // Legend
     // -------------------------------------------------------------------------
 
-    TLegend *legPhi2 = new TLegend(0.38, 0.8, 0.73, 0.96);
+    TLegend *legPhi2 = new TLegend(0.2, 0.8, 0.73, 0.96);
     SetLegend(legPhi2);
+    legPhi2->SetTextSize(0.045);
     legPhi2->AddEntry(hPhiPeak, "Data (stat. uncert.)", "p");
     legPhi2->AddEntry(fPhiFit, "Signal+Background fit", "l");
     legPhi2->AddEntry(fPhiBkg, "2nd-order Polynomial", "l");

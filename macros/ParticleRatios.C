@@ -995,9 +995,9 @@ void ParticleRatios()
                               double xMin, double xMax, bool isLeft)
   {
     TPad *pad = new TPad(name, title, xMin, 0.0, xMax, 1.0);
-    pad->SetLeftMargin(isLeft ? 0.18 : 0.005);
-    pad->SetRightMargin(isLeft ? 0.005 : 0.18);
-    pad->SetBottomMargin(0.15);
+    pad->SetLeftMargin(isLeft ? 0.19 : 0.005);
+    pad->SetRightMargin(isLeft ? 0.005 : 0.19);
+    pad->SetBottomMargin(0.17);
     pad->SetTopMargin(0.05);
     pad->SetTickx(1);
     pad->SetTicky(1);
@@ -1018,196 +1018,208 @@ void ParticleRatios()
     double legendY2;
   };
 
-  // // Annotation coordinates are specified per pad in NDC, so titles, panel
-  // // letters, and legends can be positioned independently in each layout.
-  // auto drawObservablePanel = [&](TVirtualPad *pad,
-  //                                const char *frameName,
-  //                                TGraphErrors **run3Data,
-  //                                TGraphErrors **run2Data,
-  //                                TGraphErrors *eposOff,
-  //                                TGraphErrors *eposOn,
-  //                                int modelParticle,
-  //                                bool isMeanPt,
-  //                                double yMin,
-  //                                double yMax,
-  //                                bool rightAxis,
-  //                                bool showXTitle,
-  //                                const char *panelLabel,
-  //                                const char *particleLabel,
-  //                                const PanelAnnotations &annotations)
-  // {
-  //   pad->cd();
+  // Annotation coordinates are specified per pad in NDC, so titles, panel
+  // letters, and legends can be positioned independently in each layout.
+  auto drawObservablePanel2 = [&](TVirtualPad *pad,
+                                  const char *frameName,
+                                  TGraphErrors **run3Data,
+                                  TGraphErrors **run2Data,
+                                  TGraphErrors *eposOff,
+                                  TGraphErrors *eposOn,
+                                  int modelParticle,
+                                  bool isMeanPt,
+                                  double yMin,
+                                  double yMax,
+                                  bool rightAxis,
+                                  bool showXTitle,
+                                  const char *panelLabel,
+                                  const char *particleLabel,
+                                  const PanelAnnotations &annotations)
+  {
+    pad->cd();
 
-  //   TH1D *frame = new TH1D(frameName, "", 100, 2.0, 28.0);
-  //   SetHistStyle(frame);
-  //   frame->GetXaxis()->SetTitle("#LT dN_{ch}/d#eta #GT_{|#eta|<0.5}");
-  //   frame->GetYaxis()->SetTitleSize(0.065);
-  //   frame->GetYaxis()->SetLabelSize(0.055);
-  //   frame->GetYaxis()->SetTitle(isMeanPt? "#LT #it{p}_{T} #GT (GeV/#it{c})": "dN/dy");
-  //   frame->GetXaxis()->SetTitleSize(0.065);
-  //   frame->GetXaxis()->SetLabelSize(0.055);
-  //   frame->GetXaxis()->SetLimits(2.0, 28.0);
-  //   frame->GetYaxis()->SetRangeUser(yMin, yMax);
+    TH1D *frame = new TH1D(frameName, "", 100, 2.0, 28.0);
+    SetHistStyle(frame);
+    frame->GetXaxis()->SetTitle("#LT dN_{ch}/d#eta #GT_{|#eta|<0.5}");
+    frame->GetYaxis()->SetTitleSize(0.065);
+    frame->GetYaxis()->SetLabelSize(0.055);
+    frame->GetYaxis()->SetTitle(isMeanPt ? "#LT #it{p}_{T} #GT (GeV/#it{c})" : "dN/dy");
+    frame->GetXaxis()->SetTitleSize(0.065);
+    frame->GetXaxis()->SetLabelSize(0.055);
+    frame->GetXaxis()->SetLimits(2.0, 28.0);
+    frame->GetYaxis()->SetRangeUser(yMin, yMax);
+    frame->GetYaxis()->SetNdivisions(508);
 
-  //   frame->GetYaxis()->SetMaxDigits(3);
-  //   frame->GetYaxis()->SetTitleOffset(rightAxis ? 1.25 : 1.35);
-  //   if (!showXTitle)
-  //     frame->GetXaxis()->SetTitleSize(0.0);
-  //   if (rightAxis)
-  //   {
-  //     frame->Draw("Y+");
-  //   }
-  //   else
-  //     frame->Draw();
+    frame->GetYaxis()->SetMaxDigits(3);
+    frame->GetYaxis()->SetTitleOffset(rightAxis ? 1.35 : 1.35);
+    if (!showXTitle)
+      frame->GetXaxis()->SetTitleSize(0.0);
+    if (rightAxis)
+    {
+      frame->Draw("Y+");
+    }
+    else
+      frame->Draw();
 
-  //   // Clone the shared input graphs so this panel's styling does not
-  //   // change the graphs used by the earlier plots in the macro.
-  //   TGraphErrors *run3Stat = (TGraphErrors *)run3Data[0]->Clone(Form("%s_Run3Stat", frameName));
-  //   TGraphErrors *run3Sys = (TGraphErrors *)run3Data[1]->Clone(Form("%s_Run3Sys", frameName));
-  //   TGraphErrors *run3Uncorr = (TGraphErrors *)run3Data[2]->Clone(Form("%s_Run3Uncorr", frameName));
-  //   TGraphErrors *run2Stat = (TGraphErrors *)run2Data[0]->Clone(Form("%s_Run2Stat", frameName));
-  //   TGraphErrors *run2Sys = (TGraphErrors *)run2Data[1]->Clone(Form("%s_Run2Sys", frameName));
-  //   TGraphErrors *run2Uncorr = (TGraphErrors *)run2Data[2]->Clone(Form("%s_Run2Uncorr", frameName));
+    // Clone the shared input graphs so this panel's styling does not
+    // change the graphs used by the earlier plots in the macro.
+    TGraphErrors *run3Stat = (TGraphErrors *)run3Data[0]->Clone(Form("%s_Run3Stat", frameName));
+    TGraphErrors *run3Sys = (TGraphErrors *)run3Data[1]->Clone(Form("%s_Run3Sys", frameName));
+    TGraphErrors *run3Uncorr = (TGraphErrors *)run3Data[2]->Clone(Form("%s_Run3Uncorr", frameName));
+    TGraphErrors *run2Stat = (TGraphErrors *)run2Data[0]->Clone(Form("%s_Run2Stat", frameName));
+    TGraphErrors *run2Sys = (TGraphErrors *)run2Data[1]->Clone(Form("%s_Run2Sys", frameName));
+    TGraphErrors *run2Uncorr = (TGraphErrors *)run2Data[2]->Clone(Form("%s_Run2Uncorr", frameName));
 
-  //   // Run 3 data: statistical, total systematic, and uncorrelated systematic.
-  //   SetGraphStyle(run3Stat, Run3Color, 1.0, 20, 0.8, 1);
-  //   run3Stat->Draw("PE SAME");
-  //   SetGraphStyle(run3Sys, Run3Color, 1.0, 20, 0.8, 1);
-  //   run3Sys->SetFillStyle(0);
-  //   run3Sys->Draw("5 SAME");
-  //   SetGraphStyle(run3Uncorr, Run3Color, 1.0, 20, 0.8, 1);
-  //   run3Uncorr->SetFillStyle(1001);
-  //   run3Uncorr->SetFillColorAlpha(Run3Color, 0.30);
-  //   run3Uncorr->Draw("E2 SAME");
+    // Run 3 data: statistical, total systematic, and uncorrelated systematic.
+    SetGraphStyle(run3Stat, Run3Color, 1.0, 20, 0.8, 1);
+    run3Stat->Draw("PE SAME");
+    SetGraphStyle(run3Sys, Run3Color, 1.0, 20, 0.8, 1);
+    run3Sys->SetFillStyle(0);
+    run3Sys->Draw("5 SAME");
+    SetGraphStyle(run3Uncorr, Run3Color, 1.0, 20, 0.8, 1);
+    run3Uncorr->SetFillStyle(1001);
+    run3Uncorr->SetFillColorAlpha(Run3Color, 0.30);
+    run3Uncorr->Draw("E2 SAME");
 
-  //   // Run 2 data.
-  //   SetGraphStyle(run2Stat, Run2Color, 1.0, 21, 0.8, 1);
-  //   run2Stat->Draw("PE SAME");
-  //   SetGraphStyle(run2Sys, Run2Color, 1.0, 21, 0.8, 1);
-  //   run2Sys->SetFillStyle(0);
-  //   run2Sys->Draw("5 SAME");
-  //   SetGraphStyle(run2Uncorr, Run2Color, 1.0, 21, 0.8, 1);
-  //   run2Uncorr->SetFillStyle(1001);
-  //   run2Uncorr->SetFillColorAlpha(Run2Color, 0.30);
-  //   run2Uncorr->Draw("E2 SAME");
+    // Run 2 data.
+    SetGraphStyle(run2Stat, Run2Color, 1.0, 21, 0.8, 1);
+    run2Stat->Draw("PE SAME");
+    SetGraphStyle(run2Sys, Run2Color, 1.0, 21, 0.8, 1);
+    run2Sys->SetFillStyle(0);
+    run2Sys->Draw("5 SAME");
+    SetGraphStyle(run2Uncorr, Run2Color, 1.0, 21, 0.8, 1);
+    run2Uncorr->SetFillStyle(1001);
+    run2Uncorr->SetFillColorAlpha(Run2Color, 0.30);
+    run2Uncorr->Draw("E2 SAME");
 
-  //   // EPOS with and without UrQMD.
-  //   TGraphErrors *eposOffCopy = (TGraphErrors *)eposOff->Clone(Form("%s_EPOSOff", frameName));
-  //   TGraphErrors *eposOnCopy = (TGraphErrors *)eposOn->Clone(Form("%s_EPOSOn", frameName));
-  //   SetGraphStyle(eposOffCopy, models[kEPOSWithoutUrQMD].color, 1.0, 1, 1.0, models[kEPOSWithoutUrQMD].width, models[kEPOSWithoutUrQMD].style);
-  //   eposOffCopy->Draw("L SAME");
-  //   SetGraphStyle(eposOnCopy, models[kEPOSWithUrQMD].color, 1.0, 1, 1.0, models[kEPOSWithUrQMD].width, models[kEPOSWithUrQMD].style);
-  //   eposOnCopy->Draw("L SAME");
+    // EPOS with and without UrQMD.
+    TGraphErrors *eposOffCopy = (TGraphErrors *)eposOff->Clone(Form("%s_EPOSOff", frameName));
+    TGraphErrors *eposOnCopy = (TGraphErrors *)eposOn->Clone(Form("%s_EPOSOn", frameName));
+    SetGraphStyle(eposOffCopy, models[kEPOSWithoutUrQMD].color, 1.0, 1, 1.0, models[kEPOSWithoutUrQMD].width, models[kEPOSWithoutUrQMD].style);
+    eposOffCopy->Draw("L SAME");
+    SetGraphStyle(eposOnCopy, models[kEPOSWithUrQMD].color, 1.0, 1, 1.0, models[kEPOSWithUrQMD].width, models[kEPOSWithUrQMD].style);
+    eposOnCopy->Draw("L SAME");
 
-  //   // Pythia model curves. The K* yield graphs have already been scaled
-  //   // for particle/antiparticle averaging by the original yield plot.
-  //   std::vector<TGraphErrors *> drawnModelGraphs;
-  //   for (auto model : modelsToPlot)
-  //   {
-  //     TGraphErrors *modelSource = isMeanPt
-  //                                     ? gMeanPt[model][modelParticle]
-  //                                     : gMYield[model][modelParticle];
-  //     TGraphErrors *modelGraph = (TGraphErrors *)modelSource->Clone(Form("%s_Model%d", frameName, (int)model));
-  //     SetGraphStyle(modelGraph, models[model].color, 1.0, 1, 0.0, models[model].width, models[model].style);
-  //     modelGraph->Draw("LX SAME");
-  //     drawnModelGraphs.push_back(modelGraph);
-  //   }
+    // Pythia model curves. The K* yield graphs have already been scaled
+    // for particle/antiparticle averaging by the original yield plot.
+    std::vector<TGraphErrors *> drawnModelGraphs;
+    for (auto model : modelsToPlot)
+    {
+      TGraphErrors *modelSource = isMeanPt
+                                      ? gMeanPt[model][modelParticle]
+                                      : gMYield[model][modelParticle];
+      TGraphErrors *modelGraph = (TGraphErrors *)modelSource->Clone(Form("%s_Model%d", frameName, (int)model));
+      SetGraphStyle(modelGraph, models[model].color, 1.0, 1, 0.0, models[model].width, models[model].style);
+      modelGraph->Draw("LX SAME");
+      drawnModelGraphs.push_back(modelGraph);
+    }
 
-  //   TLatex panelText;
-  //   panelText.SetNDC();
-  //   panelText.SetTextFont(42);
-  //   panelText.SetTextSize(0.045);
-  //   panelText.DrawLatex(annotations.panelLabelX, annotations.panelLabelY, panelLabel);
-  //   panelText.SetTextSize(0.055);
-  //   panelText.DrawLatex(annotations.particleLabelX, annotations.particleLabelY, particleLabel);
+    TLatex panelText;
+    panelText.SetNDC();
+    panelText.SetTextFont(42);
+    panelText.SetTextSize(0.045);
+    panelText.DrawLatex(annotations.panelLabelX, annotations.panelLabelY, panelLabel);
+    panelText.SetTextSize(0.055);
+    panelText.DrawLatex(annotations.particleLabelX, annotations.particleLabelY, particleLabel);
 
-  //   if (annotations.legendKind == 1)
-  //   {
-  //     TLegend *dataLegend = new TLegend(annotations.legendX1, annotations.legendY1,
-  //                                       annotations.legendX2, annotations.legendY2);
-  //     SetLegend(dataLegend);
-  //     dataLegend->SetTextAlign(12);
-  //     dataLegend->AddEntry(run3Stat, "pp, #sqrt{s} = 13.6 TeV", "p");
-  //     dataLegend->AddEntry(run2Stat, "pp, #sqrt{s} = 13 TeV", "p");
-  //     dataLegend->Draw();
-  //   }
-  //   else if (annotations.legendKind == 2)
-  //   {
-  //     TLegend *modelLegend = new TLegend(annotations.legendX1, annotations.legendY1,
-  //                                        annotations.legendX2, annotations.legendY2);
-  //     SetLegend(modelLegend);
-  //     modelLegend->AddEntry(eposOffCopy, models[kEPOSWithoutUrQMD].label, "l");
-  //     modelLegend->AddEntry(eposOnCopy, models[kEPOSWithUrQMD].label, "l");
-  //     for (size_t iModel = 0; iModel < modelsToPlot.size(); ++iModel)
-  //     {
-  //       const auto model = modelsToPlot[iModel];
-  //       modelLegend->AddEntry(drawnModelGraphs[iModel], models[model].label, "l");
-  //     }
-  //     modelLegend->Draw();
-  //   }
-  // };
+    if (annotations.legendKind == 1)
+    {
+      TLegend *dataLegend = new TLegend(annotations.legendX1, annotations.legendY1,
+                                        annotations.legendX2, annotations.legendY2);
+      SetLegend(dataLegend);
+      dataLegend->SetTextAlign(12);
+      dataLegend->AddEntry(run3Stat, "pp, #sqrt{s} = 13.6 TeV", "p");
+      dataLegend->AddEntry(run2Stat, "pp, #sqrt{s} = 13 TeV", "p");
+      dataLegend->Draw();
+    }
+    else if (annotations.legendKind == 2)
+    {
+      TLegend *modelLegend = new TLegend(annotations.legendX1, annotations.legendY1,
+                                         annotations.legendX2, annotations.legendY2);
+      SetLegend(modelLegend);
+      modelLegend->AddEntry(eposOffCopy, models[kEPOSWithoutUrQMD].label, "l");
+      modelLegend->AddEntry(eposOnCopy, models[kEPOSWithUrQMD].label, "l");
+      for (size_t iModel = 0; iModel < modelsToPlot.size(); ++iModel)
+      {
+        const auto model = modelsToPlot[iModel];
+        modelLegend->AddEntry(drawnModelGraphs[iModel], models[model].label, "l");
+      }
+      modelLegend->Draw();
 
-  // TCanvas *cMeanPtKstarPhi = new TCanvas("cMeanPtKstarPhi", "Mean pT: K*0 and phi", 850, 450);
-  // SetPad(cMeanPtKstarPhi);
-  // cMeanPtKstarPhi->cd();
-  // TPad *padMeanPtKstar = makeHorizontalPad("padMeanPtKstar", "K*0", 0.0, 0.5, true);
-  // TPad *padMeanPtPhi = makeHorizontalPad("padMeanPtPhi", "phi", 0.5, 1.0, false);
+      TLatex aliceText;
+      aliceText.SetNDC();
+      aliceText.SetTextFont(42);
+      aliceText.SetTextSize(0.045);
+      aliceText.DrawLatex(0.37, 0.88, "ALICE Preliminary");
+    }
+  };
 
-  // const PanelAnnotations meanPtKstarAnnotations{
-  //     0.27, // left x for particle label
-  //     0.87, // left y for particle label
-  //     0.2,  // left x for panel label
-  //     0.88, // left y for panel label
-  //     1,    // legend kind: 1 = data, 2 = models
-  //     0.2,  // x1 for legend
-  //     0.7,  // y1 for legend
-  //     0.5,  // x2 for legend
-  //     0.85  // y2 for legend
-  // };
+  TCanvas *cMeanPtKstarPhi = new TCanvas("cMeanPtKstarPhi", "Mean pT: K*0 and phi", 850, 450);
+  SetPad(cMeanPtKstarPhi);
+  cMeanPtKstarPhi->cd();
+  TPad *padMeanPtKstar = makeHorizontalPad("padMeanPtKstar", "K*0", 0.0, 0.5, true);
+  TPad *padMeanPtPhi = makeHorizontalPad("padMeanPtPhi", "phi", 0.5, 1.0, false);
 
-  // const PanelAnnotations meanPtPhiAnnotations{0.11, 0.88, 0.04, 0.88, 2, 0.4, 0.18, 0.92, 0.48};
+  const PanelAnnotations meanPtKstarAnnotations{
+      0.27, // left x for particle label
+      0.87, // left y for particle label
+      0.2,  // left x for panel label
+      0.88, // left y for panel label
+      1,    // legend kind: 1 = data, 2 = models
+      0.2,  // x1 for legend
+      0.7,  // y1 for legend
+      0.5,  // x2 for legend
+      0.85  // y2 for legend
+  };
 
-  // drawObservablePanel(padMeanPtKstar, "hFrameMeanPtKstarPhi_Kstar",
-  //                     gMPtKstar, gMPtKstarRun2,
-  //                     gEPOS_KstarMeanpT_UrQMDOff, gEPOS_KstarMeanpT_UrQMDOn,
-  //                     kKstar, true, 0.58, 1.76, false, true, "(a)", "K*^{0}", meanPtKstarAnnotations);
-  // drawObservablePanel(padMeanPtPhi, "hFrameMeanPtKstarPhi_Phi",
-  //                     gMPtPhiRun3, gMPtPhiRun2,
-  //                     gEPOS_PhiMeanpT_UrQMDOff, gEPOS_PhiMeanpT_UrQMDOn,
-  //                     kPhi, true, 0.58, 1.76, true, true, "(b)", "#phi", meanPtPhiAnnotations);
+  const PanelAnnotations meanPtPhiAnnotations{0.11, 0.88, 0.04, 0.88, 2, 0.35, 0.19, 0.9, 0.49};
 
-  // // K*0 and phi dN/dy side-by-side.
-  // TCanvas *cYieldKstarPhi = new TCanvas("cYieldKstarPhi", "dN/dy: K*0 and phi", 850, 450);
-  // SetPad(cYieldKstarPhi);
-  // cYieldKstarPhi->cd();
+  drawObservablePanel2(padMeanPtKstar, "hFrameMeanPtKstarPhi_Kstar",
+                       gMPtKstar, gMPtKstarRun2,
+                       gEPOS_KstarMeanpT_UrQMDOff, gEPOS_KstarMeanpT_UrQMDOn,
+                       kKstar, true, 0.55, 1.76, false, true, "", "K*^{0}", meanPtKstarAnnotations);
+  drawObservablePanel2(padMeanPtPhi, "hFrameMeanPtKstarPhi_Phi",
+                       gMPtPhiRun3, gMPtPhiRun2,
+                       gEPOS_PhiMeanpT_UrQMDOff, gEPOS_PhiMeanpT_UrQMDOn,
+                       kPhi, true, 0.55, 1.76, true, true, "", "#phi", meanPtPhiAnnotations);
 
-  // if (isSavePlots)
-  // {
-  //   cMeanPtKstarPhi->SaveAs(Form("%s/MeanPt_Kstar_Phi_Combined_Run3.pdf", plotOutputDirectory.c_str()));
-  // }
+  // K*0 and phi dN/dy side-by-side.
+  TCanvas *cYieldKstarPhi = new TCanvas("cYieldKstarPhi", "dN/dy: K*0 and phi", 850, 450);
+  SetPad(cYieldKstarPhi);
+  cYieldKstarPhi->cd();
 
-  // TPad *padYieldKstar = makeHorizontalPad("padYieldKstar", "K*0", 0.0, 0.5, true);
-  // TPad *padYieldPhi = makeHorizontalPad("padYieldPhi", "phi", 0.5, 1.0, false);
-  // const PanelAnnotations yieldKstarAnnotations{
-  //     0.27, // left x for particle label
-  //     0.87, // left y for particle label
-  //     0.2,  // left x for panel label
-  //     0.88, // left y for panel label
-  //     1,    // legend kind: 1 = data, 2 = models
-  //     0.2,  // x1 for legend
-  //     0.7,  // y1 for legend
-  //     0.5,  // x2 for legend
-  //     0.85  // y2 for legend
-  // };
-  // const PanelAnnotations yieldPhiAnnotations{0.11, 0.88, 0.04, 0.88, 2, 0.04, 0.55, 0.5, 0.85};
-  // drawObservablePanel(padYieldKstar, "hFrameYieldKstarPhi_Kstar",
-  //                     gMYieldKstar, gMYieldKstarRun2,
-  //                     gEPOS_KstardNdy_UrQMDOff, gEPOS_KstardNdy_UrQMDOn,
-  //                     kKstar, false, 0.0, 0.71, false, true, "(a)", "K*^{0}", yieldKstarAnnotations);
-  // drawObservablePanel(padYieldPhi, "hFrameYieldKstarPhi_Phi",
-  //                     gMYieldPhiRun3, gMYieldPhiRun2,
-  //                     gEPOS_PhidNdy_UrQMDOff, gEPOS_PhidNdy_UrQMDOn,
-  //                     kPhi, false, 0.0, 0.31, true, true, "(b)", "#phi", yieldPhiAnnotations);
+  if (isSavePlots)
+  {
+    cMeanPtKstarPhi->SaveAs(Form("%s/MeanPt_Kstar_Phi_Combined_Run3.pdf", plotOutputDirectory.c_str()));
+  }
+
+  TPad *padYieldKstar = makeHorizontalPad("padYieldKstar", "K*0", 0.0, 0.5, true);
+  TPad *padYieldPhi = makeHorizontalPad("padYieldPhi", "phi", 0.5, 1.0, false);
+  const PanelAnnotations yieldKstarAnnotations{
+      0.27, // left x for particle label
+      0.87, // left y for particle label
+      0.2,  // left x for panel label
+      0.88, // left y for panel label
+      1,    // legend kind: 1 = data, 2 = models
+      0.2,  // x1 for legend
+      0.7,  // y1 for legend
+      0.5,  // x2 for legend
+      0.85  // y2 for legend
+  };
+  const PanelAnnotations yieldPhiAnnotations{0.11, 0.88, 0.04, 0.88, 2, 0.04, 0.55, 0.5, 0.85};
+  drawObservablePanel2(padYieldKstar, "hFrameYieldKstarPhi_Kstar",
+                       gMYieldKstar, gMYieldKstarRun2,
+                       gEPOS_KstardNdy_UrQMDOff, gEPOS_KstardNdy_UrQMDOn,
+                       kKstar, false, 0.0, 0.71, false, true, "", "K*^{0}", yieldKstarAnnotations);
+  drawObservablePanel2(padYieldPhi, "hFrameYieldKstarPhi_Phi",
+                       gMYieldPhiRun3, gMYieldPhiRun2,
+                       gEPOS_PhidNdy_UrQMDOff, gEPOS_PhidNdy_UrQMDOn,
+                       kPhi, false, 0.0, 0.31, true, true, "", "#phi", yieldPhiAnnotations);
+
+  if (isSavePlots)
+  {
+    cYieldKstarPhi->SaveAs(Form("%s/Yield_Kstar_Phi_Combined_Run3.pdf", plotOutputDirectory.c_str()));
+  }
 
   // ======================================================
   // Four-panel mean pT and dN/dy: K*0 and phi
@@ -1556,8 +1568,8 @@ void ParticleRatios()
 
     if (showDataLegend)
     {
-      txt.SetTextSize(0.065);
-      txt.DrawLatex(0.25, 0.88, "#bf{ALICE}");
+      txt.SetTextSize(0.05);
+      txt.DrawLatex(0.25, 0.88, "ALICE Preliminary");
       txt.SetTextSize(0.05);
       txt.DrawLatex(0.25, 0.81, "pp, #sqrt{s} = 13.6 TeV, |y| < 0.5");
     }
@@ -1595,7 +1607,7 @@ void ParticleRatios()
 
   if (isSavePlots)
   {
-    cRatioKstarPhiK0s->SaveAs(Form("%s/ParticleRatios_Kstar2_Run3.pdf", plotOutputDirectory.c_str()));
+    cRatioKstarPhiK0s->SaveAs(Form("%s/ParticleRatios_Kstar_Run3.pdf", plotOutputDirectory.c_str()));
   }
 
   //======================================================
@@ -1730,8 +1742,8 @@ void ParticleRatios()
 
     if (showInfo)
     {
-      txt.SetTextSize(0.065);
-      txt.DrawLatex(0.72, 0.86, "#bf{ALICE}");
+      txt.SetTextSize(0.05);
+      txt.DrawLatex(0.42, 0.86, "ALICE Preliminary");
     }
 
     if (showInfo2)
@@ -1808,7 +1820,7 @@ void ParticleRatios()
 
   if (isSavePlots)
   {
-    cRatioPhiThreePanel->SaveAs(Form("%s/ParticleRatios_Phi3_Run3.pdf", plotOutputDirectory.c_str()));
+    cRatioPhiThreePanel->SaveAs(Form("%s/ParticleRatios_Phi_Run3.pdf", plotOutputDirectory.c_str()));
   }
 
   // ======================================================
