@@ -238,56 +238,58 @@ void plotInvMass()
     hPhiBgNorm->GetYaxis()->SetNoExponent(kFALSE);
     hPhiPeak->GetYaxis()->SetNoExponent(kFALSE);
 
-    TCanvas *c1 = new TCanvas("c1_KstarPhi", "Kstar and Phi invariant mass", 900, 900);
+    TCanvas *c1 = new TCanvas(
+        "c1_KstarPhi", "Kstar and Phi invariant mass", 900, 900);
+
     SetPad(c1);
 
-    c1->Divide(2, 2, 0.0, 0.0);
+    // Explicitly define four equally sized pads
+    TPad *pad1 = new TPad("pad1", "Kstar background", 0.00, 0.50, 0.50, 1.00);
+    TPad *pad2 = new TPad("pad2", "Phi background", 0.50, 0.50, 1.00, 1.00);
+    TPad *pad3 = new TPad("pad3", "Kstar fit", 0.00, 0.00, 0.50, 0.50);
+    TPad *pad4 = new TPad("pad4", "Phi fit", 0.50, 0.00, 1.00, 0.50);
 
-    // Pad 1: Kstar unlike-sign pairs + background
+    // Margins
+    pad1->SetLeftMargin(0.16);
+    pad1->SetRightMargin(0.005);
+    pad1->SetTopMargin(0.08);
+    pad1->SetBottomMargin(0.00);
 
-    c1->cd(1);
+    pad2->SetLeftMargin(0.005);
+    pad2->SetRightMargin(0.16);
+    pad2->SetTopMargin(0.08);
+    pad2->SetBottomMargin(0.00);
 
-    gPad->SetLeftMargin(0.16);
-    gPad->SetRightMargin(0.005);
-    gPad->SetTopMargin(0.08);
-    gPad->SetBottomMargin(0.0);
-    gPad->SetTicks(1, 1);
+    pad3->SetLeftMargin(0.16);
+    pad3->SetRightMargin(0.005);
+    pad3->SetTopMargin(0.00);
+    pad3->SetBottomMargin(0.15);
 
-    // Pad 2: Phi signal + background normalization region
+    pad4->SetLeftMargin(0.005);
+    pad4->SetRightMargin(0.16);
+    pad4->SetTopMargin(0.00);
+    pad4->SetBottomMargin(0.15);
 
-    c1->cd(2);
+    // Ticks
+    pad1->SetTicks(1, 1);
+    pad2->SetTicks(1, 1);
+    pad3->SetTicks(1, 1);
+    pad4->SetTicks(1, 1);
 
-    gPad->SetLeftMargin(0.005);
-    gPad->SetRightMargin(0.16);
-    gPad->SetTopMargin(0.08);
-    gPad->SetBottomMargin(0.0);
-    gPad->SetTicks(1, 1);
+    // Draw pads
+    c1->cd();
 
-    // Pad 3: Kstar background-subtracted signal + fit
+    pad1->Draw();
+    pad2->Draw();
+    pad3->Draw();
+    pad4->Draw();
 
-    c1->cd(3);
-
-    gPad->SetLeftMargin(0.16);
-    gPad->SetRightMargin(0.005);
-    gPad->SetTopMargin(0.00);
-    gPad->SetBottomMargin(0.15);
-    gPad->SetTicks(1, 1);
-
-    // Pad 4: Phi background-subtracted signal + fit
-
-    c1->cd(4);
-
-    gPad->SetLeftMargin(0.005);
-    gPad->SetRightMargin(0.16);
-    gPad->SetTopMargin(0.0);
-    gPad->SetBottomMargin(0.15);
-    gPad->SetTicks(1, 1);
 
     // =========================================================================
     // 8. PAD 1: K*0 unlike-sign pairs + rotational background
     // =========================================================================
 
-    c1->cd(1);
+    pad1->cd();
 
     SetHistStyle(hSigBkg, kBlack, 1.0, 20, 1.0, 1, 1);
     SetHistStyle(hBkgScaled, kRed + 1, 1.0, 24, 1.0, 1, 1);
@@ -324,7 +326,7 @@ void plotInvMass()
     // 9. PAD 3: Background-subtracted signal + fit components
     // =========================================================================
 
-    c1->cd(3);
+    pad3->cd();
 
     SetHistStyle(hSubSignal, kBlack, 1.0, 20, 1.0, 1, 1);
 
@@ -464,7 +466,7 @@ void plotInvMass()
     // 10. PAD 2: Phi unlike-sign pairs + background
     // =========================================================================
 
-    c1->cd(2);
+    pad2->cd();
 
     hPhiSignal->GetYaxis()->SetMaxDigits(3);
     double phiBinWidth = hPhiSignal->GetBinWidth(1);
@@ -499,9 +501,9 @@ void plotInvMass()
     // PAD 4: Phi background-subtracted signal + fit components
     // =========================================================================
 
-    c1->cd(4);
+    pad4->cd();
 
-    hPhiPeak->GetYaxis()->SetMaxDigits(1);
+    hPhiPeak->GetYaxis()->SetMaxDigits(3);
 
     // Retrieve attached fit functions
 
