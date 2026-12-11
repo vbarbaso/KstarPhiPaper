@@ -74,11 +74,11 @@ void pTDiffKstarPhiK0s()
     // Phi(1020) histograms
     TH1F *hPhi_statHM = (TH1F *)fPhi->Get("Spectra/01/hStat");
     TH1F *hPhi_sysHM = (TH1F *)fPhi->Get("Spectra/01/hSys");
-    TH1F *hPhi_sysUncorrHM = (TH1F *)fPhi->Get("Spectra/01/hSys");
+    TH1F *hPhi_sysUncorrHM = (TH1F *)fPhi->Get("Spectra/01/hSysUncorr");
 
     TH1F *hPhi_statLM = (TH1F *)fPhi->Get("Spectra/10/hStat");
     TH1F *hPhi_sysLM = (TH1F *)fPhi->Get("Spectra/10/hSys");
-    TH1F *hPhi_sysUncorrLM = (TH1F *)fPhi->Get("Spectra/10/hSys");
+    TH1F *hPhi_sysUncorrLM = (TH1F *)fPhi->Get("Spectra/10/hSysUncorr");
 
     // K0s histograms
     TH1F *hKshort_statHM = (TH1F *)fKshort->Get("hK0s_0_1");
